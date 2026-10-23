@@ -1,2 +1,3 @@
 include *.rst *.txt
+recursive-include stubs *.pyi
 exclude .githooks/pre-commit
