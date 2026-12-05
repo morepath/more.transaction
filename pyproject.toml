@@ -46,6 +46,7 @@ coverage = ["pytest-cov"]
 lint = ["ruff"]
 mypy = ["mypy", "pytest", "types-WebTest >= 3"]
 pyright = ["pyright", "pytest", "WebTest >= 3.0.1", "types-WebTest >= 3"]
+stubtest = ["mypy"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -111,6 +112,7 @@ env_list = [
     "lint",
     "mypy",
     "pyright",
+    "stubtest",
 ]
 skip_missing_interpreters = true
 
@@ -118,7 +120,7 @@ skip_missing_interpreters = true
 "3.11" = ["py311"]
 "3.12" = ["py312"]
 "3.13" = ["py313"]
-"3.14" = ["py314", "coverage", "lint", "mypy", "pyright"]
+"3.14" = ["py314", "coverage", "lint", "mypy", "pyright", "stubtest"]
 "3.15" = ["py315"]
 "pypy-3.12" = ["pypy3"]
 
@@ -162,6 +164,14 @@ commands = [
     ["pyright", "--pythonversion", "3.13"],
     ["pyright", "--pythonversion", "3.14"],
     ["pyright", "--pythonversion", "3.15"],
+]
+
+[tool.tox.env.stubtest]
+base_python = ["python3.14"]
+extras = ["stubtest"]
+set_env = {MYPYPATH = "{tox_root}/stubs"}
+commands = [
+    ["stubtest", "transaction", "--allowlist", "stubtest_allowlist.txt"],
 ]
 
 [tool.zest-releaser]
