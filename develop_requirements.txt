@@ -1,5 +1,5 @@
 # development
--e '.[test,coverage,lint,mypy,pyright]'
+-e '.[test,coverage,lint,mypy,pyright,stubtest]'
 tox >= 4.21.1
 
 # releaser
