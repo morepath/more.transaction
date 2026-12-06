@@ -1,7 +1,7 @@
 CHANGES
 *******
 
-1.0.0 (unreleased)
+1.0.0 (2026-12-06)
 ------------------
 
 - Use ``manager.get().isRetryableError(e)`` method instead of private
